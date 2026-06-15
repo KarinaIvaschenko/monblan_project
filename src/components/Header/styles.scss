@@ -1,0 +1,111 @@
+@use '../../styles/variables' as *;
+
+.header {
+  position: relative;
+  padding-bottom: $spacing-xl;
+
+  &__wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 689px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(255, 255, 255, 0.67);
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.12),
+      inset 0 12px 24px rgba(0, 0, 0, 0.12);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 86px;
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    padding-top: 33px;
+  }
+
+  &__title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $font-logo;
+    font-weight: 500;
+    font-size: 24px;
+    color: $color-text-primary;
+    white-space: nowrap;
+  }
+
+  &__start {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border: 1px solid $color-accent;
+    border-radius: 2px;
+    font-size: 13px;
+    white-space: nowrap;
+    color: $color-accent;
+    margin-left: $spacing-xs;
+  }
+
+  &__filters-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+  }
+
+  @include tablet {
+    &__wave {
+      width: 320px;
+      top: -43px;
+      left: -30px;
+    }
+  }
+
+  @include mobile {
+    padding: $spacing-lg 0;
+
+    &__wave {
+      width: 220px;
+      top: -29px;
+      left: -21px;
+    }
+
+    &__content {
+      gap: $spacing-md;
+    }
+
+    &__title {
+      font-size: 18px;
+    }
+
+    &__start {
+      padding: 4px 8px;
+    }
+
+    &__filters-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}

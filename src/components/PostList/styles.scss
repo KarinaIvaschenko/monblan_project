@@ -1,0 +1,32 @@
+@use '../../styles/variables' as *;
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+
+  &--tiles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: $spacing-sm;
+    row-gap: $spacing-md;
+  }
+
+  &__empty {
+    text-align: center;
+    color: $color-text-secondary;
+    padding: $spacing-xl 0;
+  }
+
+  @include tablet {
+    &--tiles {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @include mobile {
+    &--tiles {
+      grid-template-columns: 1fr;
+    }
+  }
+}

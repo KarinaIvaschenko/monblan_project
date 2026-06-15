@@ -1,0 +1,134 @@
+@use '../../styles/variables' as *;
+
+.date-field {
+  display: flex;
+  align-items: stretch;
+  height: 28px;
+  border: 1px solid $color-border;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: $color-surface;
+
+  .react-datepicker-wrapper,
+  .react-datepicker__input-container {
+    display: flex;
+    flex: 1;
+  }
+
+  &__input {
+    border: none;
+    outline: none;
+    width: 108px;
+    padding: 0 $spacing-sm;
+    font-size: 13px;
+    font-family: inherit;
+    color: $color-text-secondary;
+    background: transparent;
+    cursor: pointer;
+
+    &::placeholder {
+      color: $color-text-secondary;
+    }
+  }
+
+  &__icons {
+    display: flex;
+    align-items: stretch;
+    background-color: $color-border-light;
+  }
+
+  &__icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    border: none;
+    border-left: 1px solid $color-border;
+    background: transparent;
+    color: $color-icon;
+    font-size: 14px;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  @include mobile {
+    flex: 1;
+
+    &__input {
+      width: auto;
+      min-width: 0;
+      flex: 1;
+    }
+  }
+}
+
+.react-datepicker-popper {
+  z-index: 10;
+}
+
+.react-datepicker {
+  border-radius: $spacing-xs;
+  border: 1px solid $color-calendar-border;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  font-family: $font-base;
+}
+
+.react-datepicker__triangle {
+  display: none;
+}
+
+.react-datepicker__header {
+  background-color: $color-surface;
+  border-bottom: none;
+  border-top-left-radius: $spacing-xs;
+  border-top-right-radius: $spacing-xs;
+}
+
+.react-datepicker__current-month {
+  font-size: 14px;
+  font-weight: 700;
+  color: $color-text-primary;
+}
+
+.react-datepicker__navigation-icon::before {
+  border-color: $color-text-primary;
+}
+
+.react-datepicker__navigation:hover *::before {
+  border-color: $color-accent;
+}
+
+.react-datepicker__day-name {
+  color: $color-text-primary;
+  font-weight: 700;
+}
+
+.react-datepicker__day {
+  border-radius: 2px;
+  color: $color-calendar-text;
+
+  &--today {
+    font-weight: 400;
+    border: 1px solid $color-accent;
+  }
+
+  &--selected,
+  &--selected:hover,
+  &--keyboard-selected,
+  &--keyboard-selected:hover {
+    background-color: $color-accent;
+    color: $color-surface;
+  }
+
+  &:hover {
+    background-color: $color-calendar-cell;
+  }
+
+  &--disabled,
+  &--outside-month {
+    color: $color-text-muted;
+  }
+}

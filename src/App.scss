@@ -1,0 +1,38 @@
+@use './styles/variables' as *;
+
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+
+  &__main {
+    position: relative;
+    z-index: 1;
+    padding-top: $spacing-lg;
+    padding-bottom: $spacing-xl;
+    flex: 1;
+  }
+
+  &__toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__wave-bottom {
+    position: absolute;
+    bottom: -60px;
+    right: -50px;
+    width: 200px;
+    pointer-events: none;
+    z-index: 0;
+
+    @include mobile {
+      width: 120px;
+      bottom: -30px;
+      right: -30px;
+    }
+  }
+}

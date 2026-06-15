@@ -1,0 +1,24 @@
+@use '../../styles/variables' as *;
+
+.profile-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $spacing-lg;
+
+  &__text {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+
+  &__item {
+    font-weight: 500;
+    font-size: 14px;
+    color: $color-text-primary;
+  }
+
+  @include mobile {
+    gap: $spacing-md;
+  }
+}

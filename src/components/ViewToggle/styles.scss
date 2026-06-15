@@ -1,0 +1,29 @@
+@use '../../styles/variables' as *;
+
+.view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-md;
+
+  &__button {
+    display: flex;
+    align-items: center;
+    border: none;
+    background: transparent;
+    color: $color-toggle-inactive;
+    transition: color 0.15s ease;
+    padding: 0;
+
+    &:hover {
+      color: $color-text-secondary;
+    }
+
+    &--active {
+      color: $color-accent;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+}

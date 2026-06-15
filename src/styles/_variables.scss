@@ -1,0 +1,47 @@
+// Colors
+$color-bg: #fafafa;
+$color-surface: #ffffff;
+$color-accent: #3d8eda;
+
+$color-text-primary: #000000;
+$color-text-secondary: #636264;
+$color-text-muted: #929292;
+
+$color-border: #dedede;
+$color-border-light: #ebebeb;
+$color-calendar-cell: #f4f4f4;
+$color-calendar-border: #d2d1d2;
+$color-calendar-text: #333437;
+$color-icon: #5f5f5f;
+$color-toggle-inactive: #c8c7c7;
+
+// Typography
+$font-logo: 'Montserrat', sans-serif;
+$font-base: 'Roboto', sans-serif;
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 33px;
+
+// Layout
+$container-max-width: 884px;
+$border-radius-pill: 14px;
+
+// Breakpoints
+$breakpoint-tablet: 1199px;
+$breakpoint-mobile: 767px;
+
+@mixin tablet {
+  @media (max-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $breakpoint-mobile) {
+    @content;
+  }
+}

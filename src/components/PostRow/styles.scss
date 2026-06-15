@@ -1,0 +1,75 @@
+@use '../../styles/variables' as *;
+
+.post-row {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xl;
+  background-color: $color-surface;
+
+  &__thumbnail {
+    width: 86px;
+    height: 86px;
+    object-fit: cover;
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-weight: 500;
+    font-size: 16px;
+    color: $color-text-primary;
+  }
+
+  &__stats {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+  }
+
+  &__stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: $color-text-primary;
+  }
+
+  &__subdate {
+    font-size: 14px;
+    font-weight: 500;
+    color: $color-text-primary;
+  }
+
+  &__icon {
+    font-size: 16px;
+    color: $color-text-primary;
+  }
+
+  @include tablet {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-md;
+    padding: $spacing-sm;
+
+    &__group {
+      width: 100%;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  @include mobile {
+    &__thumbnail {
+      width: 64px;
+      height: 64px;
+    }
+  }
+}
